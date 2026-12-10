@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: backend
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 27 items
+
+tests/test_api.py::test_health PASSED                                    [  3%]
+tests/test_api.py::test_login_incorrecto_no_revela_cual_dato_fallo PASSED [  7%]
+tests/test_api.py::test_sin_token_responde_401 PASSED                    [ 11%]
+tests/test_api.py::test_token_invalido_responde_401 PASSED               [ 14%]
+tests/test_api.py::test_buscar_productos PASSED                          [ 18%]
+tests/test_api.py::test_detalle_con_existencias_por_sede PASSED          [ 22%]
+tests/test_api.py::test_producto_inexistente_404 PASSED                  [ 25%]
+tests/test_api.py::test_auxiliar_no_puede_crear_producto PASSED          [ 29%]
+tests/test_api.py::test_crud_producto_completo PASSED                    [ 33%]
+tests/test_api.py::test_validacion_de_datos_422 PASSED                   [ 37%]
+tests/test_api.py::test_no_se_inactiva_producto_con_existencias PASSED   [ 40%]
+tests/test_api.py::test_entrada_varias_lineas_suma_stock PASSED          [ 44%]
+tests/test_api.py::test_salida_sin_stock_suficiente_no_cambia_nada PASSED [ 48%]
+tests/test_api.py::test_salida_valida_descuenta PASSED                   [ 51%]
+tests/test_api.py::test_cantidad_negativa_o_cero_rechazada PASSED        [ 55%]
+tests/test_api.py::test_decimales_solo_si_la_unidad_los_admite PASSED    [ 59%]
+tests/test_api.py::test_producto_inexistente_en_movimiento PASSED        [ 62%]
+tests/test_api.py::test_auxiliar_no_registra_en_otra_sede PASSED         [ 66%]
+tests/test_api.py::test_auxiliar_no_puede_ajustar PASSED                 [ 70%]
+tests/test_api.py::test_ajuste_por_conteo_registra_diferencia PASSED     [ 74%]
+tests/test_api.py::test_ajuste_sin_motivo_rechazado PASSED               [ 77%]
+tests/test_api.py::test_idempotencia_cola_sin_conexion PASSED            [ 81%]
+tests/test_api.py::test_traslado_en_transito_y_recepcion_con_faltante PASSED [ 85%]
+tests/test_api.py::test_kardex_saldo_cuadra_con_existencia PASSED        [ 88%]
+tests/test_api.py::test_historial_filtra_traslados_en_transito PASSED    [ 92%]
+tests/test_api.py::test_existencias_con_filtro_de_estado PASSED          [ 96%]
+tests/test_api.py::test_alertas_solo_para_encargado PASSED               [100%]
+
+============================== 27 passed in 2.30s ==============================

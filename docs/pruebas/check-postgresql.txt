@@ -1,0 +1,2 @@
+ERROR:  new row for relation "existencia" violates check constraint "ck_existencia_no_negativa"
+DETAIL:  Failing row contains (1, 1, -1.000, 2026-12-09 19:15:23.910923-05).

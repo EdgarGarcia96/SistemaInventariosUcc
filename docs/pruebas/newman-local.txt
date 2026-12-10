@@ -1,0 +1,204 @@
+newman
+
+API Inventarios Ferretería – Usme
+
+Folder 1. Autenticación
+Sub-folder Login auxiliar (Laura, Santa Librada)
+  POST http://localhost:8000/api/v1/auth/login [200 OK, 482B, 270ms]
+  Pass  Responde 200
+  Pass  Entrega token JWT
+
+Sub-folder Login encargado (Andrés, Santa Librada)
+  POST http://localhost:8000/api/v1/auth/login [200 OK, 488B, 236ms]
+  Pass  Responde 200
+  Pass  Entrega token JWT
+
+Sub-folder Login encargado (Jorge, La Aurora)
+  POST http://localhost:8000/api/v1/auth/login [200 OK, 482B, 236ms]
+  Pass  Responde 200
+  Pass  Entrega token JWT
+
+Sub-folder Login propietaria (Rosa)
+  POST http://localhost:8000/api/v1/auth/login [200 OK, 488B, 237ms]
+  Pass  Responde 200
+  Pass  Entrega token JWT
+
+Sub-folder Login con clave incorrecta → 401
+  POST http://localhost:8000/api/v1/auth/login [401 Unauthorized, 241B, 234ms]
+  Pass  Responde 401
+  Pass  Mensaje genérico
+
+Sub-folder Sin token → 401
+  GET http://localhost:8000/api/v1/productos [401 Unauthorized, 226B, 12ms]
+  Pass  Responde 401
+
+Sub-folder Usuario actual (/auth/me)
+  GET http://localhost:8000/api/v1/auth/me [200 OK, 255B, 6ms]
+  Pass  Responde 200
+  Pass  Rol auxiliar
+
+Folder 2. Productos (CRUD)
+Sub-folder Listar productos
+  GET http://localhost:8000/api/v1/productos?pagina=1&tamano=20 [200 OK, 3.9kB, 12ms]
+  Pass  Responde 200
+  Pass  Trae items y total
+
+Sub-folder Buscar «pvc»
+  GET http://localhost:8000/api/v1/productos?q=pvc [200 OK, 933B, 8ms]
+  Pass  Responde 200
+  Pass  Todos contienen PVC
+
+Sub-folder Detalle con existencias por sede
+  GET http://localhost:8000/api/v1/productos/1 [200 OK, 600B, 5ms]
+  Pass  Responde 200
+  Pass  Existencias de las dos sedes
+
+Sub-folder Producto inexistente → 404
+  GET http://localhost:8000/api/v1/productos/99999 [404 Not Found, 261B, 3ms]
+  Pass  Responde 404
+  Pass  Código PRODUCTO_NO_EXISTE
+
+Sub-folder Crear producto (propietaria)
+  POST http://localhost:8000/api/v1/productos [201 Created, 637B, 10ms]
+  Pass  Responde 201
+  Pass  Existencia 0 en cada sede
+
+Sub-folder Crear con código repetido → 409
+  POST http://localhost:8000/api/v1/productos [409 Conflict, 273B, 3ms]
+  Pass  Responde 409
+  Pass  CODIGO_REPETIDO
+
+Sub-folder Crear con precio negativo → 422
+  POST http://localhost:8000/api/v1/productos [422 Unprocessable Content, 379B, 4ms]
+  Pass  Responde 422
+
+Sub-folder Auxiliar intenta crear → 403
+  POST http://localhost:8000/api/v1/productos [403 Forbidden, 247B, 6ms]
+  Pass  Responde 403
+
+Sub-folder Actualizar producto
+  PUT http://localhost:8000/api/v1/productos/23 [200 OK, 632B, 8ms]
+  Pass  Responde 200
+  Pass  Precio actualizado
+
+Sub-folder Inactivar producto (borrado lógico)
+  DELETE http://localhost:8000/api/v1/productos/23 [204 No Content, 95B, 5ms]
+  Pass  Responde 204
+
+Sub-folder Inactivar producto con existencias → 409
+  DELETE http://localhost:8000/api/v1/productos/1 [409 Conflict, 279B, 4ms]
+  Pass  Responde 409
+  Pass  PRODUCTO_CON_EXISTENCIAS
+
+Folder 3. Existencias
+Sub-folder Existencias de Santa Librada
+  GET http://localhost:8000/api/v1/existencias?sede_id=1 [200 OK, 4.19kB, 10ms]
+  Pass  Responde 200
+  Pass  Trae resumen por estado
+
+Sub-folder Solo agotados
+  GET http://localhost:8000/api/v1/existencias?estado=agotado [200 OK, 830B, 6ms]
+  Pass  Responde 200
+  Pass  Todos agotados
+
+Folder 4. Movimientos
+Sub-folder Entrada con varias líneas
+  POST http://localhost:8000/api/v1/movimientos [201 Created, 781B, 17ms]
+  Pass  Responde 201
+  Pass  Estado aplicado
+
+Sub-folder Salida válida (venta)
+  POST http://localhost:8000/api/v1/movimientos [201 Created, 742B, 8ms]
+  Pass  Responde 201
+
+Sub-folder Salida sin stock suficiente → 409
+  POST http://localhost:8000/api/v1/movimientos [409 Conflict, 469B, 6ms]
+  Pass  Responde 409
+  Pass  STOCK_INSUFICIENTE con disponible y otra sede
+
+Sub-folder Cantidad negativa → 422
+  POST http://localhost:8000/api/v1/movimientos [422 Unprocessable Content, 369B, 3ms]
+  Pass  Responde 422
+
+Sub-folder Producto inexistente → 404
+  POST http://localhost:8000/api/v1/movimientos [404 Not Found, 270B, 4ms]
+  Pass  Responde 404
+
+Sub-folder Decimales en unidad entera → 422
+  POST http://localhost:8000/api/v1/movimientos [422 Unprocessable Content, 335B, 4ms]
+  Pass  Responde 422
+  Pass  UNIDAD_NO_FRACCIONABLE
+
+Sub-folder Auxiliar registra en la otra sede → 403
+  POST http://localhost:8000/api/v1/movimientos [403 Forbidden, 271B, 4ms]
+  Pass  Responde 403
+
+Sub-folder Idempotencia: primer envío
+  POST http://localhost:8000/api/v1/movimientos [201 Created, 742B, 8ms]
+  Pass  Responde 201
+
+Sub-folder Idempotencia: reintento con el mismo uuid → 200 sin duplicar
+  POST http://localhost:8000/api/v1/movimientos [200 OK, 693B, 5ms]
+  Pass  Responde 200
+  Pass  Mismo movimiento
+
+Sub-folder Traslado Santa Librada → La Aurora
+  POST http://localhost:8000/api/v1/movimientos [201 Created, 758B, 9ms]
+  Pass  Responde 201
+  Pass  Queda en tránsito
+
+Sub-folder Recepción por encargado de origen → 403
+  PUT http://localhost:8000/api/v1/movimientos/15/recepcion [403 Forbidden, 273B, 4ms]
+  Pass  Responde 403
+
+Sub-folder Confirmar recepción (encargado La Aurora)
+  PUT http://localhost:8000/api/v1/movimientos/15/recepcion [200 OK, 325B, 6ms]
+  Pass  Responde 200
+  Pass  Recibido sin diferencias
+
+Sub-folder Recibir dos veces → 409
+  PUT http://localhost:8000/api/v1/movimientos/15/recepcion [409 Conflict, 262B, 3ms]
+  Pass  Responde 409
+
+Sub-folder Ajuste por auxiliar → 403
+  POST http://localhost:8000/api/v1/movimientos [403 Forbidden, 255B, 3ms]
+  Pass  Responde 403
+
+Sub-folder Historial de Santa Librada
+  GET http://localhost:8000/api/v1/movimientos?sede_id=1&tamano=10 [200 OK, 6.1kB, 11ms]
+  Pass  Responde 200
+
+Sub-folder Kardex del producto en Santa Librada
+  GET http://localhost:8000/api/v1/movimientos/kardex?producto_id=1&sede_id=1 [200 OK, 1.54kB, 11ms]
+  Pass  Responde 200
+  Pass  El saldo de la primera fila es el saldo final
+
+Folder 5. Alertas
+Sub-folder Alertas como auxiliar → 403
+  GET http://localhost:8000/api/v1/alertas/stock-bajo [403 Forbidden, 244B, 4ms]
+  Pass  Responde 403
+
+Sub-folder Alertas de stock bajo (encargado)
+  GET http://localhost:8000/api/v1/alertas/stock-bajo?sede_id=2 [200 OK, 1.07kB, 5ms]
+  Pass  Responde 200
+  Pass  Cada alerta está en o bajo el mínimo
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |                38 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |                38 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |                 2 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |                62 |                0 |
+------------------------------------------------------------------
+| total run duration: 1890ms                                     |
+------------------------------------------------------------------
+| total data received: 25.96kB (approx)                          |
+------------------------------------------------------------------
+| average response time: 37ms [min: 3ms, max: 270ms, s.d.: 79ms] |
+------------------------------------------------------------------
