@@ -39,7 +39,6 @@ todos = settings.cors_origins == ["*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"] if todos else settings.cors_origins,
-    allow_origin_regex=None if todos else r"https://.*--[a-z0-9-]+\.netlify\.app",  # deploy previews
     allow_methods=["*"],
     allow_headers=["*"],
 )
