@@ -1,0 +1,28 @@
+# Blueprint de Render: crea la base PostgreSQL y la API con un solo clic
+# (Render → New → Blueprint → elegir este repositorio).
+databases:
+  - name: inventario-db
+    plan: free
+    databaseName: inventario
+    user: inventario
+
+services:
+  - type: web
+    name: inventario-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: inventario-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_DEMO
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false # se escribe a mano: la URL del sitio en Netlify

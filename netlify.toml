@@ -1,0 +1,14 @@
+# Netlify: compila el frontend (carpeta frontend) y publica dist/
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Rutas de React Router: cualquier ruta sirve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
