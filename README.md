@@ -7,9 +7,9 @@ Autor: **Edgar Arturo Garcia Orjuela**.
 
 | | Enlace |
 |---|---|
-| Frontend (Netlify) | `https://PENDIENTE.netlify.app` |
-| API (Render) | `https://PENDIENTE.onrender.com` |
-| Documentación interactiva de la API | `https://PENDIENTE.onrender.com/docs` |
+| Frontend (Netlify) | <https://sistemainventariosucc.netlify.app> |
+| API (Render) | <https://inventario-api-7iee.onrender.com> |
+| Documentación interactiva de la API | <https://inventario-api-7iee.onrender.com/docs> |
 
 > El backend usa el plan gratuito de Render: si nadie lo ha usado en 15 minutos, la primera petición tarda cerca de un minuto mientras el servidor despierta. La aplicación lo avisa en pantalla.
 
@@ -240,15 +240,15 @@ Los resultados están en [`docs/pruebas/`](docs/pruebas).
 1. Crea una cuenta en <https://render.com> e inicia sesión con GitHub.
 2. **New → Blueprint** → elige este repositorio. Render lee `render.yaml` y crea la base PostgreSQL `inventario-db` y el servicio web `inventario-api`.
 3. Cuando pida `CORS_ORIGINS`, escribe por ahora `*` (luego se cambia por la URL de Netlify).
-4. Al terminar, abre `https://inventario-api-XXXX.onrender.com/health`: debe responder `{"estado":"ok", … "base_de_datos":"postgresql"}`.
+4. Al terminar, abre `https://inventario-api-7iee.onrender.com/health`: debe responder `{"estado":"ok", … "base_de_datos":"postgresql"}`.
 
 > La base gratuita de Render vence a los 30 días; después se crea otra y la API la vuelve a sembrar sola.
 
 ### 2. Frontend en Netlify
 
 1. Crea una cuenta en <https://netlify.com> con GitHub → **Add new site → Import an existing project** → este repositorio. Netlify toma la configuración de `netlify.toml`.
-2. En **Environment variables** agrega `VITE_API_URL` = `https://inventario-api-XXXX.onrender.com` (sin `/api/v1`).
-3. **Deploy**. Copia la URL del sitio (p. ej. `https://inventario-ferreteria.netlify.app`).
+2. La URL de la API ya está en `netlify.toml` (`VITE_API_URL`). Vite la copia dentro del JavaScript al compilar, así que si cambia hay que hacer un nuevo deploy.
+3. **Deploy**. Copia la URL del sitio (en este proyecto, `https://sistemainventariosucc.netlify.app`).
 4. Vuelve a Render → `inventario-api` → **Environment** → cambia `CORS_ORIGINS` por esa URL → **Save** (se redespliega solo).
 
 ### 3. Verificación en producción
@@ -258,6 +258,8 @@ Los resultados están en [`docs/pruebas/`](docs/pruebas).
 - [ ] El frontend inicia sesión con un usuario de demostración.
 - [ ] Una salida descuenta el stock y aparece en el kardex.
 - [ ] La colección de Postman pasa completa con `base_url` de producción.
+
+> Si el navegador sigue llamando a una URL anterior después de un deploy, es el service worker de la PWA: F12 → Application → Service workers → **Unregister** y recarga con Ctrl + Shift + R.
 
 ## Capturas
 
