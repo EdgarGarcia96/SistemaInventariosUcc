@@ -6,6 +6,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Vite copia esta URL dentro del JavaScript al compilar: cada cambio exige un nuevo deploy
+  VITE_API_URL = "https://inventario-api-7iee.onrender.com"
+  # La URL de la API es pública; sin esto, el escaneo de secretos de Netlify detiene el build
+  SECRETS_SCAN_OMIT_KEYS = "VITE_API_URL"
 
 # Rutas de React Router: cualquier ruta sirve index.html
 [[redirects]]
