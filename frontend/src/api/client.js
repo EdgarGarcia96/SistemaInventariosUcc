@@ -1,7 +1,10 @@
 // Cliente HTTP de la API. Usa fetch, agrega el token JWT y traduce los errores
 // del backend ({"detail": {"codigo", "mensaje", ...}}) a una excepción con datos útiles.
 
-export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
+// API en producción (Render). En local se usa localhost:8000; VITE_API_URL, si existe, manda sobre ambas.
+const API_PRODUCCION = 'https://inventario-api-7iee.onrender.com'
+const enLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+export const API_URL = (import.meta.env.VITE_API_URL || (enLocal ? 'http://localhost:8000' : API_PRODUCCION)).replace(/\/$/, '')
 const BASE = `${API_URL}/api/v1`
 const CLAVE_SESION = 'inventario.sesion'
 
